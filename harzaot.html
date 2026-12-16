@@ -566,7 +566,7 @@ html[lang="en"] .fan-menu a{ transform-origin:top left; }
         el.innerHTML = el.getAttribute('data-he-html');
       }
     });
-    ['alt','placeholder','aria-label','title','src'].forEach(function(attr){
+    ['alt','placeholder','aria-label','title','src','href','target'].forEach(function(attr){
       document.querySelectorAll('[data-en-' + attr + ']').forEach(function(el){
         var heKey = 'data-he-' + attr;
         if(LANG === 'en'){
