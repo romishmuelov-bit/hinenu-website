@@ -41,7 +41,13 @@ The partner list lives there once; no page should hardcode logos again.
 Everything else lives in **one `index.html`**: one `<style>` block, one vanilla-JS IIFE. No frameworks, no build step. Optimized assets in `assets/` (webp/jpg ≤1920px, hero video mp4). Local fonts in `fonts/` (Aduma, Asakim, MigdalHaemek, Heebo variable) + `dana-yad-alefalefalef/` for the manifesto handwriting.
 
 ## Page structure (top to bottom)
-1. **Header** — damngood-style spread: right = "הנני +" fan (3 actions: apply modal / #event / hinenupioneers.com), center = logo, left = "תצוגה +" fan (אנושית / בינה מלאכותית → machine-mode overlay). Fans animate dock-style.
+1. **Header** — right = the round menu button (`#hnBurger`), center = logo, left = נגישות, "תצוגה +" fan (אנושית / בינה מלאכותית → machine-mode overlay) and EN; on phones only the button, the logo and EN.
+   The menu itself is built once in `assets/hinenu-common.js` (`MENU`), for every page: a full-screen black sheet that opens
+   as a circle growing out of the button, big rows in OH Aner Shapiro with a blue brush stroke (`hlk-*.webp`) behind the one
+   you point at or the page you are on. Rows: יזמות כדרך חיים, המרכז לחלוציות, הרצאות, תרומות, המוח של הננו
+   (brain.hinenu.org.il, with `?lang=` of the current view), צרו קשר; then small נגישות and, where the page has one, the AI view.
+   A page only needs `<button class="hn-burger" id="hnBurger">` in its header. `?lang=en|he` on any page sets `hinenu-lang`
+   (the Brain links back that way).
 2. **Hero (`.hero5`)** — pitch black, fullscreen muted looping bg video (`assets/hero-bg.mp4`, from the "מעבר לצפון" campaign) under a dark shade; huge title "הננו / חלוציות כדרך חיים" in MigdalHaemek with a blue Highlights-mask on "כדרך חיים".
 3. **Challenges (`.chal` ×5)** — full-screen photo scenes (negev/housing/food/hasbara/trauma; Magnific-generated, unified warm grade). Big white statements with black hand-drawn highlight masks (`assets/hlk-1..5.webp`, one per scene) behind the keyword. Ken Burns zoom; text reveals via CSS scroll-driven animations (IO fallback). Fixed torn CTA appears through this range.
 4. **Manifesto (#letter)** — white torn sheet on black; scroll-inks the handwriting. Text = the "צעירים בישראל מסיימים את הצבא..." version (updated 12.7). Roee Azizi signature in white.

@@ -270,6 +270,7 @@ img,video{display:block;max-width:100%}
 .brand{ display:flex; align-items:center; justify-content:center; text-decoration:none; }
 .brand-logo{ height:21px; width:auto; display:block; filter:drop-shadow(0 1px 6px rgba(0,0,0,.5)); }
 .hdr-left{ display:flex; align-items:center; gap:10px; }
+.hdr .hn-burger{ color:#fff; }
 .hdr-right{ display:flex; align-items:center; gap:10px; }
 .navfan{ position:relative; }
 .fan-btn{
@@ -311,43 +312,6 @@ html[lang="en"] .drawer-section-lbl,
 html[lang="en"] .lang-toggle,
 html[lang="en"] .drawer-lang{ direction:ltr; text-align:left; }
 html[lang="en"] .fan-menu a{ transform-origin:top left; }
-.menu-btn{ display:none; }
-.drawer-backdrop{
-  position:fixed; inset:0; z-index:199; background:rgba(20,25,50,.6);
-  opacity:0; pointer-events:none; transition:opacity .25s ease;
-}
-.drawer-backdrop.open{ opacity:1; pointer-events:auto; }
-.drawer{
-  position:fixed; top:0; bottom:0; right:0; z-index:200;
-  width:min(78vw,300px); background:var(--navy);
-  border-inline-start:1px solid rgba(255,255,255,.14);
-  transform:translateX(100%); transition:transform .3s ease;
-  padding:26px 26px 26px; display:flex; flex-direction:column; gap:6px;
-  box-shadow:-24px 0 60px rgba(0,0,0,.5); overflow-y:auto;
-}
-.drawer.open{ transform:translateX(0); }
-/* close on one side, language on the other - the language switch is the one
-   control people hunt for, so it sits at the top rather than under the list */
-.drawer-top{
-  display:flex; align-items:center; justify-content:space-between;
-  gap:12px; margin-bottom:18px;
-}
-.drawer-close{
-  align-self:center; width:36px; height:36px; flex:none;
-  background:transparent; border:1px solid rgba(255,255,255,.3); border-radius:0;
-  color:#fff; font-size:16px; cursor:pointer;
-}
-.drawer a{
-  display:block; padding:14px 4px; font-size:16px; font-weight:500;
-  color:#fff; text-decoration:none; border-bottom:1px solid rgba(255,255,255,.12);
-  font-family:Heebo,sans-serif;
-}
-.drawer a.fan-special{ color:#F7E7B3; font-weight:700; }
-.drawer-section-lbl{
-  font-family:Heebo,sans-serif; font-weight:800; font-size:11px; letter-spacing:2px;
-  color:rgba(255,255,255,.6); margin:16px 0 6px;
-}
-.drawer-section-lbl:first-of-type{ margin-top:4px; }
 .lang-toggle{
   font-family:Heebo,sans-serif; font-weight:700; font-size:12.5px; color:#fff;
   background:transparent; border:1px solid rgba(255,255,255,.4); border-radius:100px;
@@ -355,24 +319,12 @@ html[lang="en"] .fan-menu a{ transform-origin:top left; }
   transition:border-color .2s ease, background .2s ease;
 }
 .lang-toggle:hover{ border-color:#fff; background:rgba(255,255,255,.12); }
-.drawer .drawer-lang{
-  margin:0; align-self:center; flex:none;
-  font-family:Heebo,sans-serif; font-weight:700; font-size:13px; color:#fff;
-  background:transparent; border:1px solid rgba(255,255,255,.35); border-radius:100px;
-  padding:9px 18px; cursor:pointer;
-}
 @media (max-width:760px){
   .fan-menu{ min-width:0; width:max-content; max-width:calc(100vw - 28px); }
   .fan-menu a{ font-size:13.5px; padding:10px 14px; }
-  .menu-btn{
-    display:flex; align-items:center; justify-content:center;
-    width:38px; height:38px; border:1px solid rgba(255,255,255,.4); border-radius:0;
-    background:transparent; color:#fff; cursor:pointer; font-size:16px;
-  }
-  .hdr-left{ display:none; }
-  .hdr-right > *:not(.menu-btn){ display:none; }
-  /* match the rest of the site on phones: burger on the inline-start (right)
-     edge next to where the drawer flies in from, logo centred */
+  /* phones: the menu button (inline-start), the logo, the language - the rest is in the menu */
+  .hdr-right > *:not(.lang-toggle){ display:none; }
+  /* logo centred on phones, like the rest of the site */
   .brand{ position:absolute; inset-inline-start:50%; transform:translateX(50%); }
 }
 
@@ -399,16 +351,7 @@ html[lang="en"] .fan-menu a{ transform-origin:top left; }
 <body>
 <header class="hdr" dir="rtl">
   <div class="hdr-left">
-    <div class="navfan" id="fanHineni">
-      <button class="fan-btn" type="button" aria-expanded="false" aria-haspopup="true" data-en="Hineni +">הנני +</button>
-      <div class="fan-menu" hidden>
-        <a href="more.html#event" data-en="Entrepreneurship as a way of life">יזמות כדרך חיים</a>
-        <a href="/mitzpe-gvolot/" data-en="The Pioneering Center">המרכז לחלוציות</a>
-        <a href="harzaot.html" aria-current="page" data-en="Lectures">הרצאות</a>
-        <a href="https://pages.greeninvoice.co.il/payments/links/8f715aed-312f-4970-b994-53e3fd091a04" target="_blank" rel="noopener" data-en="Donations">תרומות</a>
-      </div>
-    </div>
-    <a class="fan-btn" href="#site-contact" data-en="Contact us">צרו קשר</a>
+    <button type="button" class="hn-burger" id="hnBurger" aria-expanded="false" aria-controls="hnMenu" aria-label="תפריט" data-en-aria-label="Menu"><span></span></button>
   </div>
   <a class="brand" href="/">
     <img class="brand-logo" src="assets/logo-white.webp" alt="הננו" data-en-src="assets/logo-white-en.png" data-en-alt="Hinenu" width="1500" height="530">
@@ -416,25 +359,9 @@ html[lang="en"] .fan-menu a{ transform-origin:top left; }
   <div class="hdr-right">
     <a class="fan-btn" href="mitzpe-gvolot/accessibility.html" aria-label="נגישות" data-en="Accessibility" data-en-aria-label="Accessibility">נגישות</a>
     <button class="lang-toggle" id="langToggle" type="button">EN</button>
-    <button class="menu-btn" id="menuBtn" type="button" aria-label="תפריט" data-en-aria-label="Menu" aria-expanded="false" aria-controls="drawer">☰</button>
   </div>
 </header>
 
-<div class="drawer-backdrop" id="drawerBackdrop"></div>
-<nav class="drawer" id="drawer" dir="rtl" aria-label="תפריט נייד" data-en-aria-label="Mobile menu">
-  <div class="drawer-top">
-    <button class="drawer-close" id="drawerClose" type="button" aria-label="סגירה" data-en-aria-label="Close">✕</button>
-    <button class="drawer-lang" id="drawerLangToggle" type="button" aria-label="Switch to English">EN</button>
-  </div>
-  <p class="drawer-section-lbl" data-en="Hineni">הנני</p>
-  <a href="more.html#event" data-en="Entrepreneurship as a way of life">יזמות כדרך חיים</a>
-  <a href="/mitzpe-gvolot/" data-en="The Pioneering Center">המרכז לחלוציות</a>
-  <a href="harzaot.html" aria-current="page" data-en="Lectures">הרצאות</a>
-  <a href="https://pages.greeninvoice.co.il/payments/links/8f715aed-312f-4970-b994-53e3fd091a04" target="_blank" rel="noopener" data-en="Donations">תרומות</a>
-  <p class="drawer-section-lbl" data-en="More">עוד</p>
-  <a href="#site-contact" data-en="Contact us">צרו קשר</a>
-  <a href="mitzpe-gvolot/accessibility.html" data-en="Accessibility">נגישות</a>
-</nav>
 <div class="progress" id="progress"></div>
 
 <!-- ============ HERO ============ -->
@@ -546,30 +473,8 @@ html[lang="en"] .fan-menu a{ transform-origin:top left; }
     document.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
     menu.querySelectorAll('a,button').forEach(function(it){ it.addEventListener('click', function(){ close(); }); });
   }
-  setupFan('fanHineni');
 })();
 
-/* ---------- mobile drawer: everything the desktop header shows ---------- */
-(function(){
-  var btn = document.getElementById('menuBtn');
-  var drawer = document.getElementById('drawer');
-  var backdrop = document.getElementById('drawerBackdrop');
-  var closeBtn = document.getElementById('drawerClose');
-  if(!btn || !drawer) return;
-  function open(){
-    drawer.classList.add('open'); backdrop.classList.add('open');
-    btn.setAttribute('aria-expanded','true'); document.body.style.overflow = 'hidden';
-  }
-  function close(){
-    drawer.classList.remove('open'); backdrop.classList.remove('open');
-    btn.setAttribute('aria-expanded','false'); document.body.style.overflow = '';
-  }
-  btn.addEventListener('click', open);
-  if(closeBtn) closeBtn.addEventListener('click', close);
-  if(backdrop) backdrop.addEventListener('click', close);
-  drawer.querySelectorAll('a, .drawer-lang').forEach(function(el){ el.addEventListener('click', close); });
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
-})();
 </script>
 <script>
 (function(){
