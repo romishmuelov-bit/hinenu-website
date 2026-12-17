@@ -231,7 +231,8 @@
     ['/more.html#event', 'יזמות כדרך חיים', 'Entrepreneurship as a way of life', 'hlk-1'],
     ['/mitzpe-gvolot/',  'המרכז לחלוציות',  'The Pioneering Center',             'hlk-2'],
     ['/harzaot.html',    'הרצאות',          'Lectures',                          'hlk-4'],
-    [DONATE,             'תרומות',          'Donations',                         'hlk-1', 'ext'],
+    /* Hebrew: Green Invoice; English: our own /donate/ page (CauseMatch + PEF) */
+    [DONATE,             'תרומות',          'Donations',                         'hlk-1', 'ext', '/donate/'],
     [BRAIN,              'המוח של הננו',    'Hinenu Brain',                      'hlk-3', 'brain'],
     ['#site-contact',    'צרו קשר',         'Contact us',                        'hlk-5', 'contact']
   ];
@@ -285,7 +286,8 @@
     var rows = MENU.map(function(m, i){
       var href = m[0], kind = m[4] || '';
       var cur = (href === here || (href === '/more.html#event' && here === '/more.html')) ? ' aria-current="page"' : '';
-      var extra = kind === 'ext' ? ' target="_blank" rel="noopener"' :
+      var extra = kind === 'ext' ? ' target="_blank" rel="noopener"' +
+                    (m[5] ? ' data-en-href="' + m[5] + '" data-en-target="_self"' : '') :
                   kind === 'contact' ? ' id="hnMenuContact"' :
                   kind === 'brain' ? ' id="hnMenuBrain"' : '';
       return '<li><a class="hn-menu-link" href="' + href + '"' + extra + cur +

@@ -110,6 +110,13 @@ Everything else lives in **one `index.html`**: one `<style>` block, one vanilla-
 - The shared footer and the dialogs `hinenu-common.js` builds carry no `dir` of their own — they
   inherit `<html dir>`, which each page's `applyLang()` flips, so the English view mirrors them.
 
+- **Donations.** The menu's תרומות row (`MENU` in `hinenu-common.js`) goes to the Green Invoice
+  page in Hebrew and, in the English view, to `/donate/` — via `data-en-href` / `data-en-target`
+  (the row's sixth field), which is why every page's `applyLang()` translates `href` and `target`
+  too. `/donate/` is an English-only page: CauseMatch for Community O (write "Hinenu" in the notes
+  field) and the U.S. tax-deductible route through PEF. It loads `hinenu-common.js` for the footer
+  and toolbar and forces their strings to English itself; it does not touch `hinenu-lang`.
+
 ## Open items
 - Google Form: turn on email notification per response (Formspree already mails each one, so this is belt-and-braces).
 - No analytics beyond two Meta pixels (`901591649440894` and, since 27.9.2026, `28469704542709696` —
