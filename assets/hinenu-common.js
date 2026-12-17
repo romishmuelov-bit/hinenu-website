@@ -22,6 +22,12 @@
     var v = me && me.getAttribute('data-' + name);
     return (v === null || v === undefined) ? dflt : v;
   };
+  /* ?lang=en / ?lang=he (the Hinenu Brain links back with one) picks the language,
+     saved where every page's own toggle reads it */
+  try{
+    var qLang = new URLSearchParams(location.search).get('lang');
+    if(qLang === 'en' || qLang === 'he') localStorage.setItem('hinenu-lang', qLang);
+  }catch(e){}
   var wantLecture = opt('lecture', 'yes') !== 'no';
   var applyHref   = opt('apply', '');           /* '' = use the page's own apply modal */
 
@@ -212,6 +218,133 @@
   style.id = 'hn-common-css';
   style.textContent = css;
   document.head.appendChild(style);
+
+  /* ---------- the menu: one round button, a full-screen black sheet ----------
+     Ported from the portfolio build. The button sits in each page's header
+     (<button class="hn-burger" id="hnBurger">); the sheet is built here, once,
+     so every page lists the same places. It opens as a circle growing out of
+     the button; the row you point at gets a hand-painted brush stroke behind
+     it, a different stroke on each row. */
+  var BRAIN = 'https://brain.hinenu.org.il/';
+  var DONATE = 'https://pages.greeninvoice.co.il/payments/links/8f715aed-312f-4970-b994-53e3fd091a04';
+  var MENU = [
+    ['/more.html#event', 'יזמות כדרך חיים', 'Entrepreneurship as a way of life', 'hlk-1'],
+    ['/mitzpe-gvolot/',  'המרכז לחלוציות',  'The Pioneering Center',             'hlk-2'],
+    ['/harzaot.html',    'הרצאות',          'Lectures',                          'hlk-4'],
+    [DONATE,             'תרומות',          'Donations',                         'hlk-1', 'ext'],
+    [BRAIN,              'המוח של הננו',    'Hinenu Brain',                      'hlk-3', 'brain'],
+    ['#site-contact',    'צרו קשר',         'Contact us',                        'hlk-5', 'contact']
+  ];
+
+  var menuCss = [
+"@font-face{font-family:'HnMenu';src:url('" + base + "fonts/OH_AnerShapiro/Regular/Web/OHAnerShapiro-Regular.woff2') format('woff2'),url('" + base + "fonts/OH_AnerShapiro/Regular/Web/OHAnerShapiro-Regular.woff') format('woff');font-display:swap}",
+'.hn-burger{position:relative;z-index:3;width:44px;height:44px;padding:0;margin:0;margin-inline-start:-10px;border:none;background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent;flex:none}',
+'.hn-burger span{display:block;width:24px;height:2px;background:currentColor;position:relative;transition:.3s cubic-bezier(.22,.61,.36,1)}',
+'.hn-burger span::before,.hn-burger span::after{content:"";position:absolute;left:0;width:24px;height:2px;background:currentColor;transition:.3s cubic-bezier(.22,.61,.36,1)}',
+'.hn-burger span::before{top:-7px}.hn-burger span::after{top:7px}',
+'.hn-burger[aria-expanded="true"] span{background:transparent}',
+'.hn-burger[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}',
+'.hn-burger[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}',
+'.hn-burger:focus-visible{outline:2px solid #4257E6;outline-offset:2px}',
+'.hn-menu{position:fixed;inset:0;z-index:1000;box-sizing:border-box;overflow-y:auto;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:92px 5vw 40px;background:#000;color:#fff;direction:rtl;',
+'  clip-path:circle(0% at var(--mx,40px) var(--my,40px));visibility:hidden;transition:clip-path .8s cubic-bezier(.22,.61,.36,1),visibility 0s linear .8s}',
+'html[lang="en"] .hn-menu{direction:ltr}',
+'.hn-menu.open{clip-path:circle(150% at var(--mx,40px) var(--my,40px));visibility:visible;transition-delay:0s}',
+'.hn-menu ul{list-style:none;margin:0;padding:0;width:100%;display:flex;flex-direction:column;align-items:flex-start}',
+'.hn-menu li{margin:0;padding:0;width:100%}',
+'.hn-menu-link{display:block;width:fit-content;max-width:100%;box-sizing:border-box;position:relative;isolation:isolate;background:none;border:none;border-radius:0;padding:.04em .12em;margin:0;margin-inline-start:-.12em;',
+'  font-family:"HnMenu","Dana Yad","Rubik",system-ui,sans-serif;font-weight:400;font-size:clamp(32px,min(4.5vw,6.6vh),58px);line-height:1.2;letter-spacing:0;text-align:start;text-transform:uppercase;color:#fff;white-space:nowrap;text-decoration:none;cursor:pointer}',
+'.hn-menu-link::before{content:"" !important;position:absolute;inset:-14% -5%;z-index:-1;display:block;width:auto;height:auto;margin:0;background:#4257E6;opacity:0;transition:opacity .2s ease;-webkit-mask:var(--bm) center/100% 100% no-repeat;mask:var(--bm) center/100% 100% no-repeat}',
+'html:not([lang="en"]) .hn-menu-link::before{transform:scaleX(-1)}',
+'.hn-menu li:nth-child(3) .hn-menu-link::before{transform:translateX(.25em)}',
+'html:not([lang="en"]) .hn-menu li:nth-child(3) .hn-menu-link::before{transform:translateX(-.4em) scaleX(-1)}',
+'.hn-menu-link:hover::before,.hn-menu-link:focus-visible::before,.hn-menu-link[aria-current="page"]::before{opacity:1}',
+'.hn-menu-link:focus-visible{outline:none}',
+'.hn-menu-small{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:clamp(22px,4vh,40px)}',
+'.hn-menu-small button{background:none;border:none;padding:4px 0;cursor:pointer;color:#9A9C93;font-family:"Heebo","Rubik",system-ui,sans-serif;font-size:14px;font-weight:600;letter-spacing:.5px;border-bottom:1px solid rgba(242,240,233,.3)}',
+'.hn-menu-small button:hover,.hn-menu-small button:focus-visible{color:#fff;border-color:#fff}',
+'html.hn-menu-on body{overflow:hidden}',
+'html.hn-menu-on .brand-logo{opacity:1;transform:none}',
+'html.hn-menu-on .hn-a11y-btn,html.hn-menu-on .hn-cue{visibility:hidden}',
+'@media (max-width:760px){',
+'  .hn-menu{padding:76px 7vw 40px}',
+'  .hn-menu-link{font-size:clamp(34px,10.2vw,48px);line-height:1.24;padding:.06em .12em;white-space:normal}',
+'  html[lang="en"] .hn-menu-link{font-size:clamp(28px,7.8vw,38px)}',
+'}',
+'@media (prefers-reduced-motion:reduce){ .hn-menu,.hn-menu.open{transition:none} }'
+  ].join('\n');
+  var menuStyle = document.createElement('style');
+  menuStyle.id = 'hn-menu-css';
+  menuStyle.textContent = menuCss;
+  document.head.appendChild(menuStyle);
+
+  (function(){
+    var burger = document.getElementById('hnBurger');
+    if(!burger) return;
+    var here = location.pathname.replace(/index\.html$/, '');
+    var rows = MENU.map(function(m, i){
+      var href = m[0], kind = m[4] || '';
+      var cur = (href === here || (href === '/more.html#event' && here === '/more.html')) ? ' aria-current="page"' : '';
+      var extra = kind === 'ext' ? ' target="_blank" rel="noopener"' :
+                  kind === 'contact' ? ' id="hnMenuContact"' :
+                  kind === 'brain' ? ' id="hnMenuBrain"' : '';
+      return '<li><a class="hn-menu-link" href="' + href + '"' + extra + cur +
+        ' style="--bm:url(\'' + base + 'assets/' + m[3] + '.webp\')" data-en="' + esc(m[2]) + '">' + m[1] + '</a></li>';
+    }).join('');
+    var hasMachine = !!document.getElementById('machine');
+    var nav = document.createElement('nav');
+    nav.className = 'hn-menu';
+    nav.id = 'hnMenu';
+    nav.setAttribute('aria-label', 'תפריט');
+    nav.setAttribute('data-en-aria-label', 'Menu');
+    nav.setAttribute('inert', '');
+    nav.innerHTML = '<ul>' + rows + '</ul>' +
+      '<div class="hn-menu-small">' +
+        '<button type="button" id="hnMenuA11y" data-en="Accessibility">נגישות</button>' +
+        (hasMachine ? '<button type="button" data-view-machine data-en="AI view">תצוגת בינה מלאכותית</button>' : '') +
+      '</div>';
+    document.body.appendChild(nav);
+
+    var hdr = burger.closest('header');
+    var closeT, zWas = '';
+    function setOpen(o){
+      clearTimeout(closeT);
+      if(o){
+        var r = burger.getBoundingClientRect();
+        nav.style.setProperty('--mx', (r.left + r.width / 2) + 'px');
+        nav.style.setProperty('--my', (r.top + r.height / 2) + 'px');
+        /* the header (logo, language, this button) stays on top of the sheet */
+        if(hdr){ zWas = hdr.style.zIndex; hdr.style.zIndex = '1001'; }
+        nav.removeAttribute('inert');
+      } else {
+        nav.setAttribute('inert', '');
+        closeT = setTimeout(function(){ if(hdr) hdr.style.zIndex = zWas; }, 820);
+      }
+      nav.classList.toggle('open', o);
+      document.documentElement.classList.toggle('hn-menu-on', o);
+      burger.setAttribute('aria-expanded', o ? 'true' : 'false');
+    }
+    var isOpen = function(){ return nav.classList.contains('open'); };
+    burger.addEventListener('click', function(){ setOpen(!isOpen()); });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && isOpen()){ setOpen(false); burger.focus(); }
+    });
+    /* any row closes the sheet; the brain opens in the visitor's language */
+    nav.addEventListener('click', function(e){
+      var t = e.target.closest ? e.target.closest('a, button') : null;
+      if(!t) return;
+      if(t.id === 'hnMenuBrain'){
+        var en = document.documentElement.getAttribute('lang') === 'en';
+        t.setAttribute('href', BRAIN + (en ? '?lang=en' : '?lang=he'));
+      }
+      setOpen(false);
+      if(t.id === 'hnMenuA11y'){
+        var ab = document.getElementById('hnA11yBtn');
+        if(ab) setTimeout(function(){ ab.click(); }, 0);
+      }
+    });
+    window.hinenuCloseMenu = function(){ if(isOpen()) setOpen(false); };
+  })();
 
   /* ---------- footer ---------- */
   var applyAttr = applyHref ? 'href="' + applyHref + '"' : 'href="#" data-apply';

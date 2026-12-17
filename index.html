@@ -214,65 +214,9 @@ src="https://www.facebook.com/tr?id=28469704542709696&ev=PageView&noscript=1"
   html[lang="en"] .fan-menu a,
   html[lang="en"] .fan-menu button{ direction:ltr; text-align:left; }
   html[lang="en"] .fan-menu a, html[lang="en"] .fan-menu button{ transform-origin:top left; }
-  .menu-btn{ display:none; }
-  .drawer-backdrop{
-    position:fixed; inset:0; z-index:399; background:rgba(0,0,0,.6);
-    opacity:0; pointer-events:none; transition:opacity .25s ease;
-  }
-  .drawer-backdrop.open{ opacity:1; pointer-events:auto; }
-  .drawer{
-    position:fixed; top:0; bottom:0; inset-inline-start:0; z-index:400;
-    width:min(80vw,320px); background:var(--bg); color:var(--ink);
-    border-inline-end:1px solid rgba(255,255,255,.12);
-    /* RTL: the panel is anchored to the RIGHT (inset-inline-start:0), so it has to
-       hide to the RIGHT. translateX(-100%) parked it in the middle of the screen. */
-    transform:translateX(100%); transition:transform .3s ease;
-    padding:24px 24px 26px; display:flex; flex-direction:column; gap:2px;
-    box-shadow:24px 0 60px rgba(0,0,0,.55); overflow-y:auto;
-  }
-  html[dir="ltr"] .drawer{ inset-inline-start:auto; inset-inline-end:0; transform:translateX(100%); }
-  .drawer.open{ transform:translateX(0) !important; }
-  .drawer.open{ transform:translateX(0); }
-  /* close on one side, language on the other - the language switch is the one
-     control people hunt for, so it sits at the top rather than under the list */
-  .drawer-top{
-    display:flex; align-items:center; justify-content:space-between;
-    gap:12px; margin-bottom:14px;
-  }
-  .drawer-close{
-    align-self:center; width:36px; height:36px; flex:none;
-    background:transparent; border:1px solid rgba(255,255,255,.3); border-radius:0;
-    color:var(--ink); font-size:16px; cursor:pointer;
-  }
-  .drawer-section-lbl{
-    font-family:var(--sans); font-weight:800; font-size:11px; letter-spacing:2px;
-    color:var(--dim); margin:16px 0 6px;
-  }
-  .drawer-section-lbl:first-of-type{ margin-top:4px; }
-  .drawer a, .drawer button.drawer-item{
-    display:block; width:100%; text-align:start; background:transparent; border:none; cursor:pointer;
-    padding:13px 4px; font-size:15.5px; font-family:var(--sans); font-weight:500;
-    color:var(--ink); text-decoration:none; border-bottom:1px solid rgba(255,255,255,.1);
-  }
-  .drawer .drawer-lang{
-    margin:0; align-self:center; flex:none;
-    font-family:var(--sans); font-weight:700; font-size:13px; color:var(--ink);
-    background:transparent; border:1px solid rgba(255,255,255,.35); border-radius:100px;
-    padding:9px 18px; cursor:pointer;
-  }
   @media (max-width:760px){
-    .menu-btn{
-      display:flex; align-items:center; justify-content:center;
-      width:38px; height:38px; border:1px solid rgba(255,255,255,.35); border-radius:0;
-      background:transparent; color:var(--ink); cursor:pointer; font-size:16px;
-    }
-    .top-side.start{ display:none; }
-    .top-side.end > *:not(.menu-btn){ display:none; }
-    /* display:none pulls .top-side.start out of the grid, so without explicit
-       columns the logo and the burger both slide one track over. Pin them:
-       burger on the inline-start (right) edge, logo dead centre. */
-    .top-side.end{ grid-column:1; grid-row:1; justify-content:flex-start; }
-    .brand{ grid-column:2; grid-row:1; }
+    /* phones: the menu button (inline-start), the logo, the language - the rest is in the menu */
+    .top-side.end > *:not(.lang-toggle-btn){ display:none; }
   }
   .brand{ display:flex; align-items:center; justify-content:center; text-decoration:none; justify-self:center; }
   .brand-logo{
@@ -1552,18 +1496,9 @@ src="https://www.facebook.com/tr?id=28469704542709696&ev=PageView&noscript=1"
 
 <header class="top" id="topbar" dir="rtl">
   <div class="top-inner">
-    <nav class="top-side start" aria-label="ניווט ראשי" data-en-aria-label="Main navigation">
-      <div class="navfan" id="fanHineni">
-        <button class="top-link fan-btn" type="button" aria-expanded="false" aria-haspopup="true" data-en="Hineni +">הנני +</button>
-        <div class="fan-menu" hidden>
-          <a href="more.html#event" data-en="Entrepreneurship as a way of life">יזמות כדרך חיים</a>
-          <a href="/mitzpe-gvolot/" data-en="The Pioneering Center">המרכז לחלוציות</a>
-          <a href="harzaot.html" data-en="Lectures">הרצאות</a>
-          <a href="https://pages.greeninvoice.co.il/payments/links/8f715aed-312f-4970-b994-53e3fd091a04" target="_blank" rel="noopener" data-en="Donations">תרומות</a>
-        </div>
-      </div>
-      <button class="top-link fan-btn" type="button" id="contactOpen" data-en="Contact us">צרו קשר</button>
-    </nav>
+    <div class="top-side start">
+      <button type="button" class="hn-burger" id="hnBurger" aria-expanded="false" aria-controls="hnMenu" aria-label="תפריט" data-en-aria-label="Menu"><span></span></button>
+    </div>
     <a class="brand" href="/">
       <img class="brand-logo" src="assets/logo-white.webp" alt="הננו - חלוציות כדרך חיים" data-en-src="assets/logo-white-en.png" data-en-alt="Hinenu - Pioneers of Hope">
     </a>
@@ -1577,28 +1512,9 @@ src="https://www.facebook.com/tr?id=28469704542709696&ev=PageView&noscript=1"
         </div>
       </div>
       <button class="top-link fan-btn lang-toggle-btn" type="button" id="langToggle" aria-label="Switch to English">EN</button>
-      <button class="menu-btn" id="menuBtn" type="button" aria-label="תפריט" data-en-aria-label="Menu" aria-expanded="false" aria-controls="drawer">☰</button>
     </div>
   </div>
 </header>
-
-<div class="drawer-backdrop" id="drawerBackdrop"></div>
-<nav class="drawer" id="drawer" aria-label="תפריט נייד" data-en-aria-label="Mobile menu">
-  <div class="drawer-top">
-    <button class="drawer-close" id="drawerClose" type="button" aria-label="סגירה" data-en-aria-label="Close">✕</button>
-    <button class="drawer-lang lang-toggle-btn" type="button" id="drawerLangToggle" aria-label="Switch to English">EN</button>
-  </div>
-  <p class="drawer-section-lbl" data-en="Hineni">הנני</p>
-  <a href="more.html#event" data-en="Entrepreneurship as a way of life">יזמות כדרך חיים</a>
-  <a href="/mitzpe-gvolot/" data-en="The Pioneering Center">המרכז לחלוציות</a>
-  <a href="harzaot.html" data-en="Lectures">הרצאות</a>
-  <a href="https://pages.greeninvoice.co.il/payments/links/8f715aed-312f-4970-b994-53e3fd091a04" target="_blank" rel="noopener" data-en="Donations">תרומות</a>
-  <p class="drawer-section-lbl" data-en="More">עוד</p>
-  <button type="button" class="drawer-item" id="drawerContactOpen" data-en="Contact us">צרו קשר</button>
-  <button type="button" class="drawer-item" id="drawerA11yOpen" data-en="Accessibility">נגישות</button>
-  <button type="button" class="drawer-item" data-view-human data-en="Human view">תצוגה אנושית</button>
-  <button type="button" class="drawer-item" data-view-machine data-en="AI view">תצוגת בינה מלאכותית</button>
-</nav>
 
 <main>
 
@@ -2406,8 +2322,8 @@ src="https://www.facebook.com/tr?id=28469704542709696&ev=PageView&noscript=1"
     modal.addEventListener('click', function(e){ if(e.target === modal) close(); });
     document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !modal.hidden) close(); });
   }
-  wireModal('contactModal', ['contactOpen', 'drawerContactOpen'], 'contactClose');
-  wireModal('a11yModal', ['a11yOpen', 'a11yFab', 'drawerA11yOpen'], 'a11yClose');
+  wireModal('contactModal', ['contactOpen', 'hnMenuContact'], 'contactClose');
+  wireModal('a11yModal', ['a11yOpen', 'a11yFab'], 'a11yClose');
 
   /* ---- language toggle: Hebrew ⇄ English ---- */
   (function(){
@@ -2659,35 +2575,8 @@ src="https://www.facebook.com/tr?id=28469704542709696&ev=PageView&noscript=1"
     menu.querySelectorAll('a,button').forEach(function(it){ it.addEventListener('click', function(){ close(); }); });
     return { close: close };
   }
-  setupFan('fanHineni');
   setupFan('fanView');
 
-  /* ---- mobile drawer: everything the desktop header nav shows ---- */
-  (function(){
-    var btn = document.getElementById('menuBtn');
-    var drawer = document.getElementById('drawer');
-    var backdrop = document.getElementById('drawerBackdrop');
-    var closeBtn = document.getElementById('drawerClose');
-    if(!btn || !drawer) return;
-    function open(){
-      drawer.classList.add('open'); backdrop.classList.add('open');
-      btn.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden';
-    }
-    function close(){
-      drawer.classList.remove('open'); backdrop.classList.remove('open');
-      btn.setAttribute('aria-expanded', 'false');
-      /* a drawer item can open another overlay (apply modal, machine view) on the
-         same click - don't clobber the overflow lock that overlay just set */
-      if(!document.querySelector('.modal-overlay:not([hidden])') && (!machineEl || machineEl.hidden)){
-        document.body.style.overflow = '';
-      }
-    }
-    btn.addEventListener('click', open);
-    if(closeBtn) closeBtn.addEventListener('click', close);
-    if(backdrop) backdrop.addEventListener('click', close);
-    drawer.querySelectorAll('a, .drawer-item, .drawer-lang').forEach(function(el){ el.addEventListener('click', close); });
-    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
-  })();
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
     document.querySelectorAll('.h5-vid').forEach(function(v){
       v.removeAttribute('autoplay'); v.pause();
