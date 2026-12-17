@@ -41,11 +41,12 @@ The partner list lives there once; no page should hardcode logos again.
 Everything else lives in **one `index.html`**: one `<style>` block, one vanilla-JS IIFE. No frameworks, no build step. Optimized assets in `assets/` (webp/jpg ≤1920px, hero video mp4). Local fonts in `fonts/` (Aduma, Asakim, MigdalHaemek, Heebo variable) + `dana-yad-alefalefalef/` for the manifesto handwriting.
 
 ## Page structure (top to bottom)
-1. **Header** — right = the round menu button (`#hnBurger`), center = logo, left = נגישות, "תצוגה +" fan (אנושית / בינה מלאכותית → machine-mode overlay) and EN; on phones only the button, the logo and EN.
+1. **Header** — right = the round menu button (`#hnBurger`), center = logo, left = נגישות and EN; on phones only the button, the logo and EN.
+   The AI view (the "תצוגה +" fan and its full-text overlay) was removed on 17.12.2026 at Itamar's ask.
    The menu itself is built once in `assets/hinenu-common.js` (`MENU`), for every page: a full-screen black sheet that opens
    as a circle growing out of the button, big rows in OH Aner Shapiro with a blue brush stroke (`hlk-*.webp`) behind the one
    you point at or the page you are on. Rows: יזמות כדרך חיים, המרכז לחלוציות, הרצאות, תרומות, המוח של הננו
-   (brain.hinenu.org.il, with `?lang=` of the current view), צרו קשר; then small נגישות and, where the page has one, the AI view.
+   (brain.hinenu.org.il, with `?lang=` of the current view), צרו קשר. No small links under them; נגישות stays in the header only.
    A page only needs `<button class="hn-burger" id="hnBurger">` in its header. `?lang=en|he` on any page sets `hinenu-lang`
    (the Brain links back that way).
 2. **Hero (`.hero5`)** — pitch black, fullscreen muted looping bg video (`assets/hero-bg.mp4`, from the "מעבר לצפון" campaign) under a dark shade; huge title "הננו / חלוציות כדרך חיים" in MigdalHaemek with a blue Highlights-mask on "כדרך חיים".
@@ -57,7 +58,7 @@ Everything else lives in **one `index.html`**: one `<style>` block, one vanilla-
 8. **Footer** — from `hinenu-common.js` (see Architecture). The old 150vh `.scroll-end` with the
    pinned partner bar is gone; the footer's marquee is the single partner strip for the whole site.
 9. **FAQ** — dark navy ramp into brand blue.
-10. **Apply modal** — Formspree `xnjygrae`. **Machine mode** — full-text overlay via the תצוגה fan.
+10. **Apply modal** — Formspree `xnjygrae`.
 
 ## Design tokens & tools
 - `:root`: `--bg:#000`, `--ink` (light), `--ink-dark` (for white-paper surfaces), `--hl-blue` (bright accent + ::selection + keyword masks), `--coral`, `--blue`.

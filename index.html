@@ -1504,13 +1504,6 @@ src="https://www.facebook.com/tr?id=28469704542709696&ev=PageView&noscript=1"
     </a>
     <div class="top-side end">
       <button class="top-link fan-btn" type="button" id="a11yFab" aria-label="נגישות" data-en="Accessibility" data-en-aria-label="Accessibility">נגישות</button>
-      <div class="navfan" id="fanView">
-        <button class="top-link fan-btn" type="button" aria-expanded="false" aria-haspopup="true" data-en="View +">תצוגה +</button>
-        <div class="fan-menu" hidden>
-          <button type="button" id="viewHuman" data-en="Human">אנושית</button>
-          <button type="button" id="viewMachine" data-en="AI">בינה מלאכותית</button>
-        </div>
-      </div>
       <button class="top-link fan-btn lang-toggle-btn" type="button" id="langToggle" aria-label="Switch to English">EN</button>
     </div>
   </div>
@@ -1706,7 +1699,7 @@ src="https://www.facebook.com/tr?id=28469704542709696&ev=PageView&noscript=1"
     <h3 id="a11yTitle" data-en="Accessibility Statement">הצהרת נגישות</h3>
     <div class="a11y-body">
       <p data-en="The Hinenu movement sees great importance in making the site accessible to people with disabilities. The site was made accessible in accordance with the Equal Rights for Persons with Disabilities Regulations (Accessibility Adjustments for Service), 2013, and Israeli Standard 5568 at level AA (based on WCAG 2.1 guidelines).">תנועת הננו רואה חשיבות עליונה בהנגשת האתר לאנשים עם מוגבלות. האתר הונגש בהתאם לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013, ולתקן הישראלי ת"י 5568 ברמה AA (בהתבסס על הנחיות WCAG 2.1).</p>
-      <p data-en="Site adaptations: full keyboard navigation (including menus, carousels, and dialogs), skip-to-content link, visible focus indication, alt text for images, valid color contrast, form labels, the option to pause the background video, and support for the operating system's reduced-motion preference. There is also an “AI view” showing all page content as plain text.">התאמות באתר: ניווט מלא במקלדת (כולל תפריטים, קרוסלות וחלוניות), קישור דילוג לתוכן, סימון פוקוס בולט, טקסט חלופי לתמונות, ניגודיות צבעים תקינה, תוויות טפסים, אפשרות השהיית וידאו הרקע, ותמיכה בהעדפת צמצום תנועה של מערכת ההפעלה. בנוסף קיימת תצוגת "בינה מלאכותית" עם כל תוכן העמוד כטקסט פשוט.</p>
+      <p data-en="Site adaptations: full keyboard navigation (including menus, carousels, and dialogs), skip-to-content link, visible focus indication, alt text for images, valid color contrast, form labels, the option to pause the background video, and support for the operating system's reduced-motion preference.">התאמות באתר: ניווט מלא במקלדת (כולל תפריטים, קרוסלות וחלוניות), קישור דילוג לתוכן, סימון פוקוס בולט, טקסט חלופי לתמונות, ניגודיות צבעים תקינה, תוויות טפסים, אפשרות השהיית וידאו הרקע, ותמיכה בהעדפת צמצום תנועה של מערכת ההפעלה.</p>
       <p data-en="The site also carries an accessibility toolbar (the icon at the bottom of the screen): larger or smaller text, high contrast, highlighted links, a readable font and stopping animations.">באתר קיים גם סרגל נגישות (הסמל בתחתית המסך): הגדלה והקטנה של הטקסט, ניגודיות גבוהה, הדגשת קישורים, גופן קריא ועצירת אנימציות.</p>
       <p data-en="Accessibility officer: Romi Shmuelov. Found an inaccessible component? We'd love to fix it:">רכזת הנגישות: רומי שמואלוב. מצאתם רכיב שאינו נגיש? נשמח לתקן:</p>
       <div class="contact-rows">
@@ -1729,16 +1722,6 @@ src="https://www.facebook.com/tr?id=28469704542709696&ev=PageView&noscript=1"
       <a href="#" data-apply><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 2.8h14v18.4H5z"/><path d="M8.4 8h7.2M8.4 12h7.2M8.4 16h4.4"/></svg><span class="cr-t"><b data-en="Leave your details">השארת פרטים</b></span></a>
     </div>
 
-  </div>
-</div>
-
-<div class="machine" id="machine" hidden dir="rtl">
-  <div class="machine-inner">
-    <div class="machine-bar">
-      <button id="machineCopy" type="button">העתקת הכל ללוח</button>
-      <button id="machineBack" type="button">[ א ] חזרה למצב אנושי</button>
-    </div>
-    <pre id="machineText"></pre>
   </div>
 </div>
 
@@ -2575,7 +2558,6 @@ src="https://www.facebook.com/tr?id=28469704542709696&ev=PageView&noscript=1"
     menu.querySelectorAll('a,button').forEach(function(it){ it.addEventListener('click', function(){ close(); }); });
     return { close: close };
   }
-  setupFan('fanView');
 
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
     document.querySelectorAll('.h5-vid').forEach(function(v){

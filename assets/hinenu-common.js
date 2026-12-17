@@ -261,9 +261,6 @@
 'html:not([lang="en"]) .hn-menu li:nth-child(3) .hn-menu-link::before{transform:translateX(-.4em) scaleX(-1)}',
 '.hn-menu-link:hover::before,.hn-menu-link:focus-visible::before,.hn-menu-link[aria-current="page"]::before{opacity:1}',
 '.hn-menu-link:focus-visible{outline:none}',
-'.hn-menu-small{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:clamp(22px,4vh,40px)}',
-'.hn-menu-small button{background:none;border:none;padding:4px 0;cursor:pointer;color:#9A9C93;font-family:"Heebo","Rubik",system-ui,sans-serif;font-size:14px;font-weight:600;letter-spacing:.5px;border-bottom:1px solid rgba(242,240,233,.3)}',
-'.hn-menu-small button:hover,.hn-menu-small button:focus-visible{color:#fff;border-color:#fff}',
 'html.hn-menu-on body{overflow:hidden}',
 'html.hn-menu-on .brand-logo{opacity:1;transform:none}',
 'html.hn-menu-on .hn-a11y-btn,html.hn-menu-on .hn-cue{visibility:hidden}',
@@ -293,18 +290,13 @@
       return '<li><a class="hn-menu-link" href="' + href + '"' + extra + cur +
         ' style="--bm:url(\'' + base + 'assets/' + m[3] + '.webp\')" data-en="' + esc(m[2]) + '">' + m[1] + '</a></li>';
     }).join('');
-    var hasMachine = !!document.getElementById('machine');
     var nav = document.createElement('nav');
     nav.className = 'hn-menu';
     nav.id = 'hnMenu';
     nav.setAttribute('aria-label', 'תפריט');
     nav.setAttribute('data-en-aria-label', 'Menu');
     nav.setAttribute('inert', '');
-    nav.innerHTML = '<ul>' + rows + '</ul>' +
-      '<div class="hn-menu-small">' +
-        '<button type="button" id="hnMenuA11y" data-en="Accessibility">נגישות</button>' +
-        (hasMachine ? '<button type="button" data-view-machine data-en="AI view">תצוגת בינה מלאכותית</button>' : '') +
-      '</div>';
+    nav.innerHTML = '<ul>' + rows + '</ul>';
     document.body.appendChild(nav);
 
     var hdr = burger.closest('header');
@@ -340,10 +332,6 @@
         t.setAttribute('href', BRAIN + (en ? '?lang=en' : '?lang=he'));
       }
       setOpen(false);
-      if(t.id === 'hnMenuA11y'){
-        var ab = document.getElementById('hnA11yBtn');
-        if(ab) setTimeout(function(){ ab.click(); }, 0);
-      }
     });
     window.hinenuCloseMenu = function(){ if(isOpen()) setOpen(false); };
   })();
