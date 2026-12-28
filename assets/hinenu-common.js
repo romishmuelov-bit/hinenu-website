@@ -57,7 +57,6 @@
     ['l-uja.svg',        'UJA-Federation of New York',       'UJA-Federation of New York',       1],
     ['b-juf.jpg',        'Jewish United Fund',               'Jewish United Fund',               0],
     ['l-bayarea.webp',   'JCF Bay Area',                     'JCF Bay Area',                     0],
-    ['l-jfedla.webp',    'Jewish Federation of Los Angeles', 'Jewish Federation of Los Angeles', 0],
     ['l-metrowest.webp', 'JCF MetroWest',                    'JCF MetroWest',                    0],
     ['l-natan.webp',     'Natan Fund',                       'Natan Fund',                       0],
     ['l-anfield.webp',   'Anfield Ltd',                      'Anfield Ltd',                      0],
@@ -65,10 +64,7 @@
     ['l-berkowitz.webp', 'Berkowitz Family Foundation',      'Berkowitz Family Foundation',      0],
     ['p-hashomer.png',   'השומר החדש',                        'HaShomer HaChadash',               0],
     ['p-lev-echad.png',  'לב אחד',                            'Lev Echad',                        0],
-    ['p-machlifim.png',  'מחליפים מילה',                      'Machlifim Mila',                   0],
     ['p-homeward.png',   'הביתה',                             'Homeward',                         0],
-    ['p-tkuma.png',      'מנהלת תקומה',                       'Tkuma Administration',             0],
-    ['p-honey.jpg',      'The Honey Foundation for Israel',  'The Honey Foundation for Israel',  0],
     ['l-hapoalim.svg',   'בנק הפועלים',                       'Bank Hapoalim',                    1]
   ];
 
@@ -100,8 +96,9 @@
 '.hn-marquee::before,.hn-marquee::after{content:"";position:absolute;top:0;bottom:0;width:90px;z-index:2;pointer-events:none}',
 '.hn-marquee::before{left:0;background:linear-gradient(to right,#000,transparent)}',
 '.hn-marquee::after{right:0;background:linear-gradient(to left,#000,transparent)}',
-'.hn-track{display:flex;width:max-content;animation:hnMarq 46s linear infinite}',
+'.hn-track{display:flex;width:max-content;animation:hnMarq 71s linear infinite}',
 '.hn-marquee:hover .hn-track,.hn-marquee:focus-within .hn-track{animation-play-state:paused}',
+/* four copies of the list, sliding by two: one list alone is narrower than a 1920 screen */
 '@keyframes hnMarq{to{transform:translateX(-50%)}}',
 '.hn-group{display:flex;align-items:center;gap:46px;padding-left:46px}',
 '.hn-logo{position:relative;display:flex;align-items:center;justify-content:center;height:70px}',
@@ -344,6 +341,8 @@
     '<p class="hn-lbl" data-en="Our partners">השותפים שלנו</p>' +
     '<div class="hn-marquee"><div class="hn-track">' +
       '<div class="hn-group">' + partnerGroup(false) + '</div>' +
+      '<div class="hn-group" aria-hidden="true">' + partnerGroup(true) + '</div>' +
+      '<div class="hn-group" aria-hidden="true">' + partnerGroup(true) + '</div>' +
       '<div class="hn-group" aria-hidden="true">' + partnerGroup(true) + '</div>' +
     '</div></div>' +
   '</section>' +
