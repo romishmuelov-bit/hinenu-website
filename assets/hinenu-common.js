@@ -53,7 +53,7 @@
 
   /* ---------- the partners, one list for the whole site ---------- */
   var PARTNERS = [
-    ['b-pershing.png',   'Pershing Square Philanthropies',   'Pershing Square Philanthropies',   0],
+    ['l-carob.svg',      'The Carob Trust',                  'The Carob Trust',                  0],
     ['l-uja.svg',        'UJA-Federation of New York',       'UJA-Federation of New York',       1],
     ['b-juf.jpg',        'Jewish United Fund',               'Jewish United Fund',               0],
     ['l-bayarea.webp',   'JCF Bay Area',                     'JCF Bay Area',                     0],
